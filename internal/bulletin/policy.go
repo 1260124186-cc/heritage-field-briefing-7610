@@ -12,10 +12,14 @@ type Decision struct {
 }
 
 func Decide(item briefing.Briefing, readiness briefing.Readiness, entries []briefing.Evidence) Decision {
-	decision := Decision{Allowed: readiness.Publishable && item.State == briefing.StateArchived, Reasons: append([]string(nil), readiness.Reasons...), Quality: evidence.Assess(entries)}
+	decision := Decision{Allowed: readiness.Publishable && briefing.IsPublishableState(item), Reasons: append([]string(nil), readiness.Reasons...), Quality: evidence.Assess(entries)}
 	if item.State == briefing.StatePublished {
 		decision.Allowed = false
 		decision.Reasons = append(decision.Reasons, "a bulletin has already been published")
+	}
+	if item.State == briefing.StateArchived {
+		decision.Allowed = false
+		decision.Reasons = append(decision.Reasons, "briefing is archived and cannot be published")
 	}
 	if decision.Quality.Independent < 2 {
 		decision.Allowed = false

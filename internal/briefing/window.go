@@ -16,7 +16,7 @@ func NewWindow(start time.Time, end time.Time) (Window, error) {
 
 func (w Window) Contains(at time.Time) bool {
 	value := at.UTC()
-	return value.Before(w.End)
+	return !value.Before(w.Start) && value.Before(w.End)
 }
 
 func (w Window) Duration() time.Duration { return w.End.Sub(w.Start) }

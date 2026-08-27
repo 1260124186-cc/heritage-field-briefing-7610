@@ -111,9 +111,6 @@ func (s *Service) refreshState(item Briefing) {
 	if readiness.Publishable {
 		next = StateReady
 	}
-	if item.StartsAt.After(s.now()) {
-		next = StateArchived
-	}
 	if item.State != StatePublished && item.State != StateArchived {
 		item.State = next
 		item.UpdatedAt = s.now().UTC()

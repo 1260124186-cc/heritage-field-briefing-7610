@@ -76,7 +76,7 @@ func (s *Server) addEvidence(w http.ResponseWriter, r *http.Request, id string) 
 func (s *Server) publish(w http.ResponseWriter, id string) {
 	result, err := s.service.Publish(id)
 	if err != nil {
-		writeJSON(w, http.StatusCreated, map[string]any{"status": "published", "bulletin": result})
+		domainError(w, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, map[string]any{"status": "published", "bulletin": result})
