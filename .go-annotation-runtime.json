@@ -1,0 +1,15 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "go run ./cmd/fieldbrief",
+    "startup_timeout_seconds": 20,
+    "health": {"url":"http://127.0.0.1:18090/healthz","method":"GET","status":200,"contains":"healthy"},
+    "api": {"url":"http://127.0.0.1:18090/briefings","method":"POST","body":"{\"site\":\"North Ridge\",\"topic\":\"stone survey\",\"starts_at\":\"2026-08-27T08:00:00Z\",\"ends_at\":\"2026-08-27T12:00:00Z\"}","status":201,"contains":"North Ridge"}
+  },
+  "workflow_checks": [
+    {"workflow_id":"create-briefing","url":"http://127.0.0.1:18090/briefings","method":"POST","body":"{\"site\":\"East Vault\",\"topic\":\"masonry review\",\"starts_at\":\"2026-08-27T08:00:00Z\",\"ends_at\":\"2026-08-27T12:00:00Z\"}","status":201,"contains":"East Vault"},
+    {"workflow_id":"record-evidence","url":"http://127.0.0.1:18090/demo/evidence","method":"POST","body":"{\"source\":\"field notebook\",\"summary\":\"clear marker\",\"reliability\":80}","status":201,"contains":"field notebook"},
+    {"workflow_id":"publish-bulletin","url":"http://127.0.0.1:18090/demo/publish","method":"POST","body":"{}","status":201,"contains":"published"}
+  ]
+}
+
