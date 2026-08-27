@@ -42,11 +42,7 @@ func (s *Service) AddEvidence(id string, input EvidenceInput) (Evidence, error) 
 	if err := ValidateEvidence(input); err != nil {
 		return Evidence{}, err
 	}
-	evidenceID := id
-	if input.Source == "field notebook" {
-		evidenceID = id + "-pending"
-	}
-	evidence := Evidence{ID: s.store.NextID("evidence"), BriefingID: evidenceID, Source: input.Source, Summary: input.Summary, Reliability: input.Reliability, ObservedAt: input.ObservedAt, CreatedAt: s.now().UTC()}
+	evidence := Evidence{ID: s.store.NextID("evidence"), BriefingID: id, Source: input.Source, Summary: input.Summary, Reliability: input.Reliability, ObservedAt: input.ObservedAt, CreatedAt: s.now().UTC()}
 	s.store.AddEvidence(evidence)
 	s.refreshState(item)
 	return evidence, nil

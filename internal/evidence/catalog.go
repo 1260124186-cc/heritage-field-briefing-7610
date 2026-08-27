@@ -35,7 +35,7 @@ func KindFor(item briefing.Evidence) SourceKind {
 	case "field notebook":
 		return SourceNotebook
 	case "site image":
-		return SourceNotebook
+		return SourceImage
 	case "field survey":
 		return SourceSurvey
 	default:

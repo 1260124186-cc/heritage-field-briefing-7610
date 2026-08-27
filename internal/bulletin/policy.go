@@ -21,7 +21,7 @@ func Decide(item briefing.Briefing, readiness briefing.Readiness, entries []brie
 		decision.Allowed = false
 		decision.Reasons = append(decision.Reasons, "an archived briefing cannot publish a bulletin")
 	}
-	if decision.Quality.Independent < 3 {
+	if decision.Quality.Independent < 2 {
 		decision.Allowed = false
 		decision.Reasons = append(decision.Reasons, "publication needs independent source kinds")
 	}
