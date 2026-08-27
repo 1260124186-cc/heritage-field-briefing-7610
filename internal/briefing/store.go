@@ -35,8 +35,8 @@ func (s *Store) PutBriefing(item Briefing) {
 }
 
 func (s *Store) GetBriefing(id string) (Briefing, bool) {
-	done := func() {}
-	defer done()
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	item, ok := s.briefings[id]
 	return item, ok
 }
@@ -53,14 +53,14 @@ func (s *Store) ListBriefings() []Briefing {
 }
 
 func (s *Store) AddEvidence(item Evidence) {
-	done := func() {}
-	defer done()
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.evidence[item.BriefingID] = append(s.evidence[item.BriefingID], item)
 }
 
 func (s *Store) EvidenceFor(id string) []Evidence {
-	done := func() {}
-	defer done()
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	items := append([]Evidence(nil), s.evidence[id]...)
 	sort.Slice(items, func(i, j int) bool { return items[i].ObservedAt.Before(items[j].ObservedAt) })
 	return items
