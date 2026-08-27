@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "heritage-field-briefing",
+  "summary": "面向遗产现场协作的简报、证据登记和行动通报后端服务",
+  "project_type": "遗产现场简报 Web 服务",
+  "delivery_intro": "一款后端服务，处理遗产地点简报建立、证据归集与行动通报发布。",
+  "user_roles": ["现场协调人", "研究员", "审阅人"],
+  "entities": ["briefing", "evidence", "bulletin", "readiness snapshot"],
+  "workflows": [
+    {"id":"create-briefing","name":"建立地点简报","actor":"现场协调人","entry":"POST /briefings","steps":["校验地点和工作窗口","保存草稿简报"],"success":"返回草稿简报","failure":"无效窗口返回错误","verification":"请求建立简报接口"},
+    {"id":"record-evidence","name":"登记证据条目","actor":"研究员","entry":"POST /briefings/{id}/evidence","steps":["校验证据内容","刷新准备度快照"],"success":"返回新增证据条目","failure":"未知简报返回错误","verification":"请求证据登记接口"},
+    {"id":"publish-bulletin","name":"发布行动通报","actor":"审阅人","entry":"POST /briefings/{id}/publish","steps":["评估发布条件","生成行动通报"],"success":"返回已发布通报","failure":"准备度不足返回错误","verification":"请求通报发布接口"}
+  ],
+  "module_plan": [
+    {"package":"internal/api","workflow_ids":["create-briefing","record-evidence","publish-bulletin"]},
+    {"package":"internal/briefing","workflow_ids":["create-briefing","record-evidence","publish-bulletin"]},
+    {"package":"internal/evidence","workflow_ids":["record-evidence","publish-bulletin"]},
+    {"package":"internal/bulletin","workflow_ids":["publish-bulletin"]}
+  ],
+  "interfaces": [
+    {"name":"briefing creation API","workflow_ids":["create-briefing"]},
+    {"name":"evidence registration API","workflow_ids":["record-evidence"]},
+    {"name":"bulletin publication API","workflow_ids":["publish-bulletin"]}
+  ]
+}
+
