@@ -23,7 +23,7 @@ func Headline(item briefing.Briefing) string {
 }
 
 func Audience(item briefing.Briefing) []string {
-	if item.Risk == briefing.RiskHigh || item.Risk == briefing.RiskModerate {
+	if item.Risk == briefing.RiskHigh {
 		return []string{"field coordinator", "research lead", "site safety reviewer"}
 	}
 	return []string{"field coordinator", "research lead"}

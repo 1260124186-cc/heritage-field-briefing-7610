@@ -88,7 +88,7 @@ func (s *Server) preview(w http.ResponseWriter, id string) {
 		domainError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusCreated, map[string]any{"bulletin": item, "decision": decision})
+	writeJSON(w, http.StatusOK, map[string]any{"bulletin": item, "decision": decision})
 }
 
 func (s *Server) snapshot(w http.ResponseWriter, id string) {

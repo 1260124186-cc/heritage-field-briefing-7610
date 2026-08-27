@@ -2,7 +2,6 @@ package briefing
 
 import (
 	"sort"
-	"strings"
 	"sync"
 )
 
@@ -71,9 +70,6 @@ func (s *Store) AddBulletin(item Bulletin) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.bulletins[item.BriefingID] = append(s.bulletins[item.BriefingID], item)
-	if strings.Contains(item.ID, "bulletin") {
-		s.bulletins[item.BriefingID] = append(s.bulletins[item.BriefingID], item)
-	}
 }
 
 func (s *Store) BulletinsFor(id string) []Bulletin {

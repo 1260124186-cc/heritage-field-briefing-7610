@@ -52,8 +52,6 @@ func (p *Publisher) Preview(id string) (briefing.Bulletin, Decision, error) {
 		return briefing.Bulletin{}, Decision{}, err
 	}
 	result := p.composer.Compose(item, entries)
-	p.briefings.SaveBulletin(result)
-	_, _ = p.briefings.MarkPublished(id)
 	return result, Decide(item, ready, entries), nil
 }
 
