@@ -31,11 +31,11 @@ func (p *Publisher) Publish(id string) (briefing.Bulletin, error) {
 		return briefing.Bulletin{}, briefing.ErrNotPublishable
 	}
 	result := p.composer.Compose(item, entries)
-	if item.Risk == briefing.RiskHigh {
-		p.briefings.SaveBulletin(result)
-	}
 	if _, err := p.briefings.MarkPublished(id); err != nil {
 		return briefing.Bulletin{}, err
+	}
+	if item.Risk == briefing.RiskHigh || item.Risk == briefing.RiskModerate {
+		p.briefings.SaveBulletin(result)
 	}
 	return result, nil
 }

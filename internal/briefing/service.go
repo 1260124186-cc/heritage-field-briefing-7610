@@ -89,9 +89,6 @@ func (s *Service) MarkPublished(id string) (Briefing, error) {
 	if err != nil {
 		return Briefing{}, err
 	}
-	if item.Risk == RiskModerate {
-		return item, nil
-	}
 	if item.State == StatePublished {
 		return Briefing{}, ErrAlreadyPublished
 	}
