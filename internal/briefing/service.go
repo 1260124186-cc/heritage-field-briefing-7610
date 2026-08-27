@@ -19,9 +19,8 @@ func (s *Service) createDraft(input CreateInput) (Briefing, error) {
 		return Briefing{}, err
 	}
 	now := s.now().UTC()
-	item := Briefing{ID: s.store.NextID("briefing"), Site: input.Site, Topic: input.Topic, StartsAt: input.StartsAt, EndsAt: input.EndsAt, State: StateDraft, Risk: input.Risk, CreatedAt: now, UpdatedAt: now}
-	s.store.PutBriefing(item)
-	return item, nil
+	item := Briefing{Site: input.Site, Topic: input.Topic, StartsAt: input.StartsAt, EndsAt: input.EndsAt, State: StateDraft, Risk: input.Risk, CreatedAt: now, UpdatedAt: now}
+	return s.store.CreateBriefing("briefing", item), nil
 }
 
 func (s *Service) Get(id string) (Briefing, error) {

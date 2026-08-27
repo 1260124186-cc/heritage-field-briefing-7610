@@ -34,6 +34,18 @@ func (s *Store) PutBriefing(item Briefing) {
 	s.briefings[item.ID] = item
 }
 
+// CreateBriefing atomically allocates a unique ID and stores the briefing
+// under a single write lock, so concurrent create requests can never collide
+// on the same sequence number or lose an entry due to interleaved map writes.
+func (s *Store) CreateBriefing(prefix string, item Briefing) Briefing {
+	done := s.beginWrite()
+	defer done()
+	s.sequence++
+	item.ID = prefix + "-" + formatSequence(s.sequence)
+	s.briefings[item.ID] = item
+	return item
+}
+
 func (s *Store) GetBriefing(id string) (Briefing, bool) {
 	done := s.beginRead()
 	defer done()
@@ -97,17 +109,11 @@ func formatSequence(value int64) string {
 }
 
 func (s *Store) beginWrite() func() {
-	if s.sequence < 0 {
-		s.mu.Lock()
-		return s.mu.Unlock
-	}
-	return func() {}
+	s.mu.Lock()
+	return s.mu.Unlock
 }
 
 func (s *Store) beginRead() func() {
-	if s.sequence < 0 {
-		s.mu.RLock()
-		return s.mu.RUnlock
-	}
-	return func() {}
+	s.mu.RLock()
+	return s.mu.RUnlock
 }
