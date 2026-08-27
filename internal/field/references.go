@@ -1,0 +1,28 @@
+package field
+
+var _ = []any{
+	NewCalendar, (Calendar).Conflicts, (Calendar).NextAfter, (Calendar).TotalDuration,
+	(Calendar).OpenCount, (Calendar).Windows, NewRegistry, (*Registry).Put,
+	(Registry).IDs, (Registry).ByState, (Registry).Count, Review, Escalates,
+	CanProceed, FlagCount, RiskSummary, IsReady, RequiresFollowup, SignalCount, Timeline,
+	LatestEvent, EventsAfter, CountKind, NewCapacity, (Capacity).Duration,
+	(Capacity).Available, (Capacity).Utilization, (Capacity).Contains,
+	(Capacity).Reserve, (Capacity).Release, Allocate, TotalSlots, Roles,
+	HasAllocation, HighestPriority, CapacityForRisk, NewProtocol,
+	(Protocol).Complete, (Protocol).RequiredComplete, (Protocol).Progress,
+	(Protocol).Missing, (Protocol).Find, (Protocol).Labels, (Protocol).Summary,
+	ProtocolFor, MandatoryIDs, IsMandatory, CompletedCount, Inspect,
+	UniqueFindings, SeverityRank, HasSeverity, Codes, Summary, Count,
+	IsBlocking, Blocking, HasCode, BuildDigest, SnapshotLine, EvidenceLine,
+	WindowLine, TimelineLine, Plain, Contains, SortSections, SectionCount,
+	NewPlan, (Plan).Add, (Plan).Find, (Plan).Start, (Plan).Pause, (Plan).Finish,
+	(Plan).Ready, (Plan).ReadyTasks, (Plan).OpenTasks, (Plan).Completion,
+	(Plan).EstimatedDuration, (Plan).Roles, (Plan).Outline, IsClosed, IsRunning,
+	IsPaused, StateName, TaskCount, DependencyCount, NewLocation, LocationFor,
+	(Location).Valid, (Location).AddAccessNote, (Location).Label, (Location).HasNote,
+	Distance, Nearest, Categories, InZone, IsNear, CoordinateLabel, NewReviewBoard,
+	(ReviewBoard).AddVote, (ReviewBoard).HasMember, (ReviewBoard).ApprovedCount,
+	(ReviewBoard).RejectedCount, (ReviewBoard).Quorum, (ReviewBoard).Approved,
+	(ReviewBoard).Outstanding, (ReviewBoard).Notes, (ReviewBoard).CanReview,
+	ReviewerFor, RolesForBoard, HasArea,
+}
